@@ -362,6 +362,29 @@ header{background:rgba(10,12,16,.82); border-bottom:1px solid rgba(212,175,55,.2
   .brand-name{font-size:14px}
   .brand-tag{font-size:10.5px}
 }
+
+/* ---------- floating WhatsApp (hidden without JS, and while the hero, contact block or footer are on screen) ---------- */
+.wa-float{
+  position:fixed; left:18px; bottom:18px; z-index:40;
+  display:none; align-items:center; gap:9px;
+  padding:7px 15px 7px 8px; border-radius:999px;
+  background:rgba(10,12,16,.94); border:1px solid rgba(212,175,55,.55);
+  color:var(--cream); font-family:"Cairo",sans-serif; font-weight:600; font-size:13px;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  opacity:0; transform:translateY(12px); pointer-events:none;
+  transition:opacity .28s var(--ease), transform .28s var(--ease), border-color .28s var(--ease), background .28s var(--ease);
+}
+.wa-float.is-ready{display:inline-flex}
+.wa-float.is-on{opacity:1; transform:none; pointer-events:auto}
+.wa-float:hover{border-color:var(--gold); background:rgba(212,175,55,.10)}
+.wa-ico{
+  width:28px; height:28px; border-radius:50%; flex:0 0 auto;
+  border:1px solid rgba(212,175,55,.45); color:var(--gold);
+  display:grid; place-items:center; font-size:12px; line-height:1;
+}
+@media (max-width:480px){
+  .wa-float{left:14px; bottom:14px; font-size:12.5px; padding:6px 13px 6px 7px}
+}
 </style>
 </head>
 <body>
@@ -539,6 +562,33 @@ header{background:rgba(10,12,16,.82); border-bottom:1px solid rgba(212,175,55,.2
   <span>كفر الشيخ، مصر</span>
   <a href="https://www.facebook.com/abdalrohman.gadallh" target="_blank" rel="noopener">فيسبوك</a>
 </footer>
+<a class="wa-float" href="https://wa.me/201005691869?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A" target="_blank" rel="noopener" aria-label="كلمني على واتساب" aria-hidden="true" tabindex="-1">
+  <span class="wa-ico" aria-hidden="true">✆</span><span>كلمني على واتساب</span>
+</a>
+<script>
+(function(){
+  var b=document.querySelector('.wa-float');
+  if(!b) return;
+  var hero=document.querySelector('.hero');
+  var contact=document.querySelector('.contact');
+  var foot=document.querySelector('footer');
+  function onScreen(el){
+    if(!el) return false;
+    var r=el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  }
+  function upd(){
+    var show = !onScreen(hero) && !onScreen(contact) && !onScreen(foot);
+    b.classList.add('is-ready');
+    b.classList.toggle('is-on', show);
+    b.setAttribute('aria-hidden', show ? 'false' : 'true');
+    b.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener('scroll', upd, {passive:true});
+  window.addEventListener('resize', upd);
+  upd();
+})();
+</script>
 </div>
 </body>
-           </html>
+   </html>
