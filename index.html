@@ -10,7 +10,7 @@
 <meta property="og:url" content="https://gadallahlaw.github.io/">
 <meta property="og:site_name" content="مكتب المستشار عبدالرحمن شحاته جادالله للمحاماة">
 <meta property="og:locale" content="ar_EG">
-<meta property="og:image" content="https://gadallahlaw.github.io/og.jpg">
+<meta property="og:image" content="https://gadallahlaw.github.io/og.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -175,6 +175,9 @@ h2{
 }
 .sub{color:var(--ink-2); margin:14px 0 0; max-width:54ch; font-size:15px; font-weight:400; line-height:1.95}
 
+.about-body{margin:16px 0 0; max-width:58ch}
+.about-body p{color:var(--ink-2); font-size:15.5px; font-weight:400; line-height:2; margin:0 0 14px}
+.about-body p:last-child{margin-bottom:0}
 /* services */
 .cards{display:grid; gap:14px; margin-top:34px}
 .card{
@@ -553,8 +556,11 @@ header{background:rgba(10,12,16,.82); border-bottom:1px solid rgba(212,175,55,.2
       <div class="reveal">
         <span class="label">عن المكتب</span>
         <h2>المستشار عبدالرحمن شحاته جادالله</h2>
-        <p class="sub">محامي، خريج كلية الشريعة والقانون جامعة الأزهر. بيشتغل في ثمانية مجالات قانونية، وبيتابع القضية بنفسه لحد الحكم.</p>
-        <p class="quote">الشغل بيبدأ بإنك تفهم موقفك القانوني بلغة واضحة، قبل أي إجراء.</p>
+        <div class="about-body">
+          <p>نحن مكتب متخصص في المحاماة والاستشارات القانونية، نخدم الأفراد والشركات والمؤسسات، ونؤمن بأن كل عميل يستحق دفاعًا قويًا واستشارة صادقة.</p>
+          <p>نقدم خدماتنا في: الاستشارات القانونية الشفوية والمكتوبة، صياغة ومراجعة العقود والاتفاقيات، تأسيس الشركات وإدارتها قانونيًا، تمثيل العملاء أمام المحاكم بجميع درجاتها، والتحكيم وتسوية النزاعات وديًا.</p>
+          <p>نتميز بالسرعة في الاستجابة، والسرية التامة لبيانات العملاء، والمتابعة المستمرة حتى انتهاء القضية.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -613,15 +619,20 @@ header{background:rgba(10,12,16,.82); border-bottom:1px solid rgba(212,175,55,.2
 </div>
 <!-- Visitor count: free, no-cookie counter. Counts page views only (no ids, no cookies).
      Totals: https://abacus.jasoncameron.dev/get/gadallahlaw-law-office/total
-     Daily: https://abacus.jasoncameron.dev/get/gadallahlaw-law-office/day-YYYY-MM-DD -->
+     Daily:  https://abacus.jasoncameron.dev/get/gadallahlaw-law-office/day-YYYY-MM-DD -->
 <script>
 (function(){
-  try{
-    var base='https://abacus.jasoncameron.dev/hit/gadallahlaw-law-office/';
-    var day='day-'+new Date().toISOString().slice(0,10);
-    fetch(base+'total',{keepalive:true}).catch(function(){});
-    fetch(base+day,{keepalive:true}).catch(function(){});
-  }catch(e){}
+  function ping(){
+    try{
+      var base='https://abacus.jasoncameron.dev/hit/gadallahlaw-law-office/';
+      var day='day-'+new Date().toISOString().slice(0,10);
+      fetch(base+'total',{keepalive:true,mode:'cors'}).catch(function(){});
+      fetch(base+day,{keepalive:true,mode:'cors'}).catch(function(){});
+    }catch(e){}
+  }
+  function later(){ setTimeout(ping,1200); }
+  if(document.readyState==='complete'){ later(); }
+  else { window.addEventListener('load',later,{once:true}); }
 })();
 </script>
 </body>
